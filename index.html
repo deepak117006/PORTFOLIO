@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak SK — Software Engineer &amp; Founder, PERIXA Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#05070d;
+    --panel:#0c1120;
+    --panel-2:#101830;
+    --glass:rgba(16,24,48,0.55);
+    --glass-light:rgba(255,255,255,0.04);
+    --border:rgba(148,175,230,0.14);
+    --border-strong:rgba(148,175,230,0.28);
+    --cyan:#2fd8ee;
+    --cyan-soft:rgba(47,216,238,0.16);
+    --violet:#9b6bff;
+    --violet-soft:rgba(155,107,255,0.16);
+    --gold:#e8b94a;
+    --text:#eef2fb;
+    --muted:#93a0bd;
+    --muted-dim:#5d6a89;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--cyan-soft);color:var(--cyan);}
+
+  a{color:inherit;text-decoration:none;}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- background layers ---------- */
+  #bg-canvas{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    opacity:0.8;
+  }
+
+  .grain{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:3px 3px;
+    opacity:0.5;
+    mix-blend-mode:overlay;
+  }
+
+  .vignette{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%, transparent 40%, var(--void) 95%);
+  }
+
+  .orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    pointer-events:none;
+    opacity:0.35;
+    z-index:0;
+  }
+  .orb-cyan{width:420px;height:420px;background:var(--cyan);top:-100px;left:-120px;animation:floatOrb 16s ease-in-out infinite;}
+  .orb-violet{width:380px;height:380px;background:var(--violet);top:40%;right:-140px;animation:floatOrb 20s ease-in-out infinite reverse;}
+  .orb-gold{width:260px;height:260px;background:var(--gold);bottom:-80px;left:30%;opacity:0.18;animation:floatOrb 22s ease-in-out infinite;}
+
+  @keyframes floatOrb{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(30px,-40px) scale(1.08);}
+  }
+
+  /* ---------- layout helpers ---------- */
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  section{position:relative;z-index:2;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:26px;height:1px;
+    background:linear-gradient(90deg,var(--cyan),transparent);
+  }
+
+  .section-title{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:clamp(28px,4vw,42px);
+    letter-spacing:-0.01em;
+    margin:0 0 14px;
+  }
+
+  .section-lede{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+    max-width:620px;
+    margin:0 0 48px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------- glass panel base ---------- */
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:18px;
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    position:relative;
+  }
+  .glass::before{
+    content:'';
+    position:absolute;inset:0;
+    border-radius:inherit;
+    padding:1px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.18),transparent 40%,rgba(255,255,255,0.05));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(5,7,13,0.55);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(148,175,230,0.08);
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+  }
+  .brand-main{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:17px;
+    letter-spacing:0.02em;
+  }
+  .brand-sub{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    color:var(--muted-dim);
+    text-transform:uppercase;
+  }
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .nav-links a{position:relative;padding:4px 0;transition:color 0.25s ease;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--cyan);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    padding:9px 18px;
+    border-radius:100px;
+    border:1px solid var(--border-strong);
+    color:var(--cyan);
+    transition:all 0.25s ease;
+  }
+  .nav-cta:hover{background:var(--cyan-soft);border-color:var(--cyan);}
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .nav-burger span{width:22px;height:2px;background:var(--text);border-radius:2px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 32px 100px;
+  }
+  .hero-emblem{
+    width:96px;height:96px;
+    margin-bottom:36px;
+    position:relative;
+    animation:emblemFloat 6s ease-in-out infinite;
+  }
+  @keyframes emblemFloat{
+    0%,100%{transform:translateY(0) rotateZ(0deg);}
+    50%{transform:translateY(-10px) rotateZ(3deg);}
+  }
+  .hero-emblem svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(47,216,238,0.45));}
+
+  .hero h1{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:clamp(48px,9vw,104px);
+    letter-spacing:-0.03em;
+    margin:0;
+    line-height:0.98;
+    background:linear-gradient(120deg,#ffffff 10%,var(--cyan) 45%,var(--violet) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 60px rgba(47,216,238,0.25);
+  }
+  .hero-role{
+    margin-top:22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(14px,2vw,18px);
+    color:var(--muted);
+    min-height:26px;
+  }
+  .hero-role .bracket{color:var(--gold);}
+  .hero-role .cursor{
+    display:inline-block;
+    width:2px;height:16px;
+    background:var(--cyan);
+    margin-left:4px;
+    vertical-align:middle;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-lede{
+    max-width:560px;
+    margin:28px 0 40px;
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.75;
+  }
+
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding:14px 28px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all 0.3s cubic-bezier(.2,.8,.2,1);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg,var(--cyan),var(--violet));
+    color:#04060c;
+    box-shadow:0 8px 30px rgba(47,216,238,0.28);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(47,216,238,0.4);}
+  .btn-ghost{
+    border:1px solid var(--border-strong);
+    color:var(--text);
+    background:var(--glass-light);
+  }
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);}
+
+  .hero-stats{
+    margin-top:76px;
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .hero-stat{
+    padding:0 34px;
+    border-left:1px solid var(--border);
+    text-align:left;
+  }
+  .hero-stat:first-child{border-left:none;}
+  .hero-stat b{
+    display:block;
+    font-family:'Sora',sans-serif;
+    font-size:26px;
+    font-weight:700;
+    color:var(--text);
+  }
+  .hero-stat span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--muted-dim);
+    text-transform:uppercase;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:36px;left:50%;
+    transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.2em;
+    color:var(--muted-dim);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    animation:cueBob 2.4s ease-in-out infinite;
+  }
+  .scroll-cue::after{
+    content:'';
+    width:1px;height:34px;
+    background:linear-gradient(var(--cyan),transparent);
+  }
+  @keyframes cueBob{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,8px);}
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .about-card{
+    padding:34px 28px;
+    text-align:center;
+  }
+  .about-avatar{
+    width:120px;height:120px;
+    margin:0 auto 20px;
+    border-radius:24px;
+    background:linear-gradient(135deg,var(--cyan-soft),var(--violet-soft));
+    border:1px solid var(--border-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:34px;
+    color:var(--text);
+    position:relative;
+  }
+  .about-avatar::after{
+    content:'';
+    position:absolute;inset:-1px;
+    border-radius:inherit;
+    border:1px solid var(--cyan);
+    opacity:0.35;
+    animation:pulseRing 3s ease-in-out infinite;
+  }
+  @keyframes pulseRing{
+    0%,100%{transform:scale(1);opacity:0.35;}
+    50%{transform:scale(1.08);opacity:0.05;}
+  }
+  .about-name{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;}
+  .about-role{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cyan);margin-top:6px;letter-spacing:0.05em;}
+  .about-loc{color:var(--muted-dim);font-size:12.5px;margin-top:14px;font-family:'JetBrains Mono',monospace;}
+
+  .about-body{padding:38px 40px;}
+  .about-body p{color:var(--muted);line-height:1.85;font-size:15.5px;margin:0 0 18px;}
+  .about-body p:last-child{margin-bottom:0;}
+  .about-body strong{color:var(--text);font-weight:600;}
+
+  .about-facts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:28px;
+    padding-top:28px;
+    border-top:1px solid var(--border);
+  }
+  .fact-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+  .fact-value{font-size:14px;color:var(--text);font-weight:500;line-height:1.4;}
+
+  /* ---------- tilt tile mechanics ---------- */
+  .tilt{
+    transform-style:preserve-3d;
+    transition:transform 0.15s ease-out, box-shadow 0.3s ease;
+    will-change:transform;
+  }
+  .tilt::after{
+    content:'';
+    position:absolute;inset:0;
+    border-radius:inherit;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(47,216,238,0.14), transparent 60%);
+    opacity:0;
+    transition:opacity 0.35s ease;
+    pointer-events:none;
+  }
+  .tilt:hover::after{opacity:1;}
+  .tilt:hover{box-shadow:0 24px 60px -20px rgba(47,216,238,0.35);}
+  .tilt > *{transform:translateZ(24px);}
+
+  /* ---------- now building ---------- */
+  .flagship-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:26px;
+  }
+  .flagship-card{
+    padding:32px;
+    overflow:hidden;
+  }
+  .flagship-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+  .flagship-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);}
+  .flagship-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:22px;margin:0 0 6px;}
+  .flagship-role{color:var(--cyan);font-size:13px;font-family:'JetBrains Mono',monospace;margin-bottom:16px;display:block;}
+  .flagship-card p{color:var(--muted);font-size:14.5px;line-height:1.75;margin:0 0 20px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:5px 12px;
+    border-radius:100px;
+    border:1px solid var(--border);
+    color:var(--muted);
+    background:rgba(255,255,255,0.02);
+  }
+  .highlight-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;}
+  .highlight-list li{
+    font-size:13.5px;
+    color:var(--muted);
+    padding-left:18px;
+    position:relative;
+  }
+  .highlight-list li::before{
+    content:'';
+    position:absolute;left:0;top:7px;
+    width:7px;height:1.5px;
+    background:var(--cyan);
+  }
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .skill-card{padding:26px 24px;}
+  .skill-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .skill-icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+  }
+  .skill-title{font-family:'Sora',sans-serif;font-weight:700;font-size:15.5px;}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:7px;}
+
+  /* ---------- projects (academic) ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  .project-card{padding:26px;}
+  .project-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--muted-dim);
+    margin-bottom:12px;
+    letter-spacing:0.08em;
+  }
+  .project-card h4{font-family:'Sora',sans-serif;font-weight:700;font-size:16.5px;margin:0 0 10px;}
+  .project-card p{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0 0 16px;}
+
+  /* ---------- certifications ---------- */
+  .cert-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .cert-badge{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 20px;
+    font-size:13.5px;
+    color:var(--text);
+  }
+  .cert-badge svg{flex-shrink:0;}
+
+  /* ---------- contact ---------- */
+  .contact-panel{
+    padding:60px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-panel h2{
+    font-family:'Sora',sans-serif;
+    font-weight:800;
+    font-size:clamp(30px,5vw,48px);
+    margin:0 0 16px;
+    letter-spacing:-0.02em;
+  }
+  .contact-panel p{color:var(--muted);max-width:480px;margin:0 auto 36px;line-height:1.7;}
+  .contact-links{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:40px;
+  }
+  .contact-link{
+    display:flex;align-items:center;gap:10px;
+    padding:13px 22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+  }
+  .contact-meta{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    color:var(--muted-dim);
+    font-size:12px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 32px 46px;
+    color:var(--muted-dim);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.05em;
+  }
+  footer span{color:var(--cyan);}
+
+  section{padding:110px 0;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .flagship-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+  @media (max-width:560px){
+    .skills-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:0;}
+    .hero-stat{padding:0 18px;}
+    section{padding:80px 0;}
+    .contact-panel{padding:40px 24px;}
+    .about-facts{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="orb orb-cyan"></div>
+<div class="orb orb-violet"></div>
+<div class="orb orb-gold"></div>
+
+<nav>
+  <div class="brand">
+    <span class="brand-main">DEEPAK<span style="color:var(--cyan)">.</span>SK</span>
+    <span class="brand-sub">Perixa Technologies</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certifications</a>
+  </div>
+  <a href="#contact" class="nav-cta mono">Get in touch →</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-emblem">
+    <svg viewBox="0 0 100 100" fill="none">
+      <polygon points="50,3 93,26 93,74 50,97 7,74 7,26" stroke="url(#g1)" stroke-width="2"/>
+      <polygon points="50,20 78,35 78,65 50,80 22,65 22,35" stroke="url(#g2)" stroke-width="1.2" opacity="0.6"/>
+      <text x="50" y="58" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="22" fill="url(#g1)">DK</text>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0%" stop-color="#2fd8ee"/>
+          <stop offset="100%" stop-color="#9b6bff"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="100" y1="0" x2="0" y2="100">
+          <stop offset="0%" stop-color="#e8b94a"/>
+          <stop offset="100%" stop-color="#2fd8ee"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="eyebrow" style="justify-content:center;">SOFTWARE ENGINEER — CHENNAI, INDIA</div>
+  <h1>DEEPAK&nbsp;SK</h1>
+  <div class="hero-role mono"><span class="bracket">&lt;</span><span id="typed-role">Flutter Developer</span><span class="bracket">/&gt;</span><span class="cursor"></span></div>
+
+  <p class="hero-lede">Founder of <strong style="color:var(--text)">PERIXA Technologies</strong> — a one-person studio in Chennai building scalable mobile apps, AI-powered tools, and secure full-stack platforms, from first commit to production.</p>
+
+  <div class="hero-ctas">
+    <a href="#work" class="btn btn-primary">View my work ↓</a>
+    <a href="#contact" class="btn btn-ghost">Let's talk</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat"><b>10+</b><span>Shipped Projects</span></div>
+    <div class="hero-stat"><b>1</b><span>Studio Founded</span></div>
+    <div class="hero-stat"><b>3</b><span>Domains — Mobile / AI / Sec</span></div>
+    <div class="hero-stat"><b>2026</b><span>CS Graduate</span></div>
+  </div>
+
+  <div class="scroll-cue mono">SCROLL</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">ABOUT</div>
+    <h2 class="section-title reveal">The engineer behind the studio</h2>
+    <p class="section-lede reveal">A quick look at who's building, where, and what drives the work.</p>
+
+    <div class="about-grid reveal">
+      <div class="glass about-card">
+        <div class="about-avatar">DK</div>
+        <div class="about-name">Deepak SK</div>
+        <div class="about-role">FOUNDER, PERIXA TECHNOLOGIES</div>
+        <div class="about-loc">Thiruvallur · Chennai, TN</div>
+      </div>
+
+      <div class="glass about-body">
+        <p>I'm a Computer Science graduate <strong>(2026, Jaya College of Arts and Science, Chennai)</strong> who builds software the way I'd want to use it — fast, clean, and a little uncompromising on detail. Most of my work happens end-to-end: architecture, backend, interface, and the small polish that makes something feel finished.</p>
+        <p>My core stack runs through <strong>Flutter, Python, and JavaScript</strong>, stretching into <strong>AI/ML tooling, Firebase-backed systems, and full production backends</strong>. I'm also actively growing into <strong>cybersecurity (SOC / Blue Team)</strong> and <strong>digital marketing</strong> — two skill sets I think every solo studio eventually needs.</p>
+        <p>Outside of client work, I run <strong>PERIXA Technologies</strong> as my own venture — taking on product builds from spec to deployment, and shaping its brand identity alongside the code.</p>
+
+        <div class="about-facts">
+          <div>
+            <div class="fact-label">Focus Areas</div>
+            <div class="fact-value">Mobile · Web · AI Systems</div>
+          </div>
+          <div>
+            <div class="fact-label">Currently Exploring</div>
+            <div class="fact-value">SOC / Blue Team Security</div>
+          </div>
+          <div>
+            <div class="fact-label">Studio</div>
+            <div class="fact-value">Perixa Technologies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOW BUILDING (flagship) ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">FLAGSHIP WORK</div>
+    <h2 class="section-title reveal">Now building</h2>
+    <p class="section-lede reveal">Two production-grade platforms currently in active development at Perixa Technologies.</p>
+
+    <div class="flagship-grid">
+      <div class="glass tilt flagship-card reveal">
+        <span class="flagship-tag">In Development</span>
+        <h3>Perixa Connect</h3>
+        <span class="flagship-role">Home Services Marketplace Platform</span>
+        <p>A full-stack marketplace connecting customers with home-service professionals — architected end-to-end with a production-grade backend and an admin control center.</p>
+        <div class="chip-row">
+          <span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">React / Vite</span><span class="chip">Docker</span>
+        </div>
+        <ul class="highlight-list">
+          <li>11-state booking workflow engine with JWT auth</li>
+          <li>Payments, wallets, coupons &amp; review system</li>
+          <li>Seven-module admin dashboard, fully containerized</li>
+          <li>43 passing automated tests across the API</li>
+        </ul>
+      </div>
+
+      <div class="glass tilt flagship-card reveal">
+        <span class="flagship-tag">Live &amp; Iterating</span>
+        <h3>VM Silambam &amp; Karate Club</h3>
+        <span class="flagship-role">Club Management Platform</span>
+        <p>A Firebase-backed single-file web app that runs day-to-day operations for a martial arts club — from registrations to media, in real time.</p>
+        <div class="chip-row">
+          <span class="chip">Firebase</span><span class="chip">Firestore</span><span class="chip">React 18</span><span class="chip">Cloudinary</span>
+        </div>
+        <ul class="highlight-list">
+          <li>Bulk registration &amp; Excel export for admins</li>
+          <li>Real-time Firestore sync across devices</li>
+          <li>Cloudinary-powered media uploads</li>
+          <li>Deployed and actively maintained on GitHub Pages</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">CAPABILITIES</div>
+    <h2 class="section-title reveal">Stack &amp; skills</h2>
+    <p class="section-lede reveal">Tools I reach for across mobile, backend, AI, and everything holding a product together.</p>
+
+    <div class="skills-grid">
+      <div class="glass tilt skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">📱</div>
+          <div class="skill-title">Mobile &amp; Frontend</div>
+        </div>
+        <div class="skill-tags">
+          <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">React</span>
+        </div>
+      </div>
+
+      <div class="glass tilt skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-title">Backend &amp; Data</div>
+        </div>
+        <div class="skill-tags">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">Firebase</span><span class="chip">MySQL</span><span class="chip">SQLite</span>
+        </div>
+      </div>
+
+      <div class="glass tilt skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">🧠</div>
+          <div class="skill-title">AI &amp; Machine Learning</div>
+        </div>
+        <div class="skill-tags">
+          <span class="chip">Machine Learning</span><span class="chip">OpenCV</span><span class="chip">Generative AI</span>
+        </div>
+      </div>
+
+      <div class="glass tilt skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">🛡️</div>
+          <div class="skill-title">Systems &amp; Security</div>
+        </div>
+        <div class="skill-tags">
+          <span class="chip">Linux</span><span class="chip">Splunk</span><span class="chip">IT Service Mgmt</span>
+        </div>
+      </div>
+
+      <div class="glass tilt skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-title">Design</div>
+        </div>
+        <div class="skill-tags">
+          <span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Photoshop</span>
+        </div>
+      </div>
+
+      <div class="glass tilt skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">🧭</div>
+          <div class="skill-title">Tooling &amp; Practice</div>
+        </div>
+        <div class="skill-tags">
+          <span class="chip">GitHub</span><span class="chip">Android Studio</span><span class="chip">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACADEMIC PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">ARCHIVE</div>
+    <h2 class="section-title reveal">Academic &amp; independent builds</h2>
+    <p class="section-lede reveal">Smaller builds from coursework and self-directed learning — each one testing a different corner of the stack.</p>
+
+    <div class="projects-grid">
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">01 / FLUTTER · FIREBASE</div>
+        <h4>Service On Tip</h4>
+        <p>A mobile booking platform connecting users with electricians, plumbers, and technicians through a scalable service-listing architecture.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">02 / FLUTTER · SQLITE</div>
+        <h4>Smart Expense Tracker</h4>
+        <p>A personal finance app for tracking daily spend, categorizing transactions, and surfacing budget analytics from local storage.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">03 / PYTHON · ML</div>
+        <h4>Smart Resume Analyzer</h4>
+        <p>An AI-powered screening tool that extracts skills and evaluates resumes to speed up candidate insight for recruiters.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">04 / PYTHON · OPENCV</div>
+        <h4>Smart Classroom Attendance</h4>
+        <p>A facial-recognition attendance system that cuts manual roll-call down to a camera and a few seconds.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">05 / PYTHON · AI</div>
+        <h4>AI Study Companion</h4>
+        <p>An AI-assisted learning platform offering academic guidance and personalized study recommendations.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">06 / PYTHON</div>
+        <h4>EduOS</h4>
+        <p>A prototype educational operating system built around learning resources and student-focused tooling in one simplified environment.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">07 / PYTHON · WEB</div>
+        <h4>Online Voting System</h4>
+        <p>A secure digital voting platform ensuring vote integrity and transparency through layered authentication.</p>
+      </div>
+
+      <div class="glass tilt project-card reveal">
+        <div class="project-num mono">08 / HTML · JS</div>
+        <h4>Sports Club Management</h4>
+        <p>A web platform handling event scheduling, member registration, and communication for a sports club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">CREDENTIALS</div>
+    <h2 class="section-title reveal">Certifications</h2>
+    <p class="section-lede reveal">Continuous learning, formalized.</p>
+
+    <div class="cert-strip reveal">
+      <div class="glass cert-badge"><span style="color:var(--cyan)">◆</span> Computer-Aided Design (CAD)</div>
+      <div class="glass cert-badge"><span style="color:var(--violet)">◆</span> OOP in C, C++ &amp; Java</div>
+      <div class="glass cert-badge"><span style="color:var(--gold)">◆</span> Fundamentals of Web Development</div>
+      <div class="glass cert-badge"><span style="color:var(--cyan)">◆</span> System Admin &amp; IT Service Mgmt (AI Emphasis)</div>
+      <div class="glass cert-badge"><span style="color:var(--violet)">◆</span> Foundation of Coding with Python</div>
+      <div class="glass cert-badge"><span style="color:var(--gold)">◆</span> Generative AI — Google</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="glass contact-panel reveal">
+      <div class="eyebrow" style="justify-content:center;">LET'S BUILD SOMETHING</div>
+      <h2>Have a project in mind?</h2>
+      <p>Whether it's a full product, an AI prototype, or a platform that needs to just work — I'm open to hearing about it.</p>
+
+      <div class="contact-links">
+        <a href="mailto:deepakkarunakaran117@gmail.com" class="glass contact-link"><span style="color:var(--cyan)">✉</span> deepakkarunakaran117@gmail.com</a>
+        <a href="tel:+917904478682" class="glass contact-link"><span style="color:var(--violet)">☎</span> +91 79044 78682</a>
+      </div>
+
+      <div class="contact-meta">
+        <span>📍 Thiruvallur, Tamil Nadu</span>
+        <span>🏢 Perixa Technologies</span>
+        <span>🎓 CS Graduate, 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Deepak SK · <span>Perixa Technologies</span> · Chennai, India
+</footer>
+
+<script>
+/* ============ typed role rotation ============ */
+const roles = [
+  "Flutter Developer",
+  "Full-Stack Engineer",
+  "AI Systems Builder",
+  "Security Analyst — SOC/Blue Team",
+  "Founder, Perixa Technologies"
+];
+const typedEl = document.getElementById('typed-role');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ri = 0, ci = 0, deleting = false;
+
+function typeLoop(){
+  if(reduceMotion){ typedEl.textContent = roles[0]; return; }
+  const word = roles[ri];
+  if(!deleting){
+    ci++;
+    typedEl.textContent = word.slice(0, ci);
+    if(ci === word.length){ deleting = true; setTimeout(typeLoop, 1600); return; }
+  } else {
+    ci--;
+    typedEl.textContent = word.slice(0, ci);
+    if(ci === 0){ deleting = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(typeLoop, deleting ? 35 : 65);
+}
+typeLoop();
+
+/* ============ scroll reveal ============ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ 3D tilt on glass tiles ============ */
+if(!reduceMotion){
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const cx = x / r.width - 0.5;
+      const cy = y / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-cy*10).toFixed(2)}deg) rotateY(${(cx*12).toFixed(2)}deg) translateZ(4px)`;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+    });
+    card.addEventListener('mouseleave', ()=>{
+      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+    });
+  });
+}
+
+/* ============ particle constellation background ============ */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+const COUNT = 70;
+const LINK_DIST = 130;
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function initParticles(){
+  particles = [];
+  for(let i=0;i<COUNT;i++){
+    particles.push({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      vx: (Math.random()-0.5)*0.35,
+      vy: (Math.random()-0.5)*0.35,
+      r: Math.random()*1.6+0.6
+    });
+  }
+}
+initParticles();
+
+let mouseX = W/2, mouseY = H/2;
+window.addEventListener('mousemove', (e)=>{ mouseX = e.clientX; mouseY = e.clientY; });
+
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = 'rgba(47,216,238,0.7)';
+
+  for(let p of particles){
+    p.x += p.vx; p.y += p.vy;
+    if(p.x < 0 || p.x > W) p.vx *= -1;
+    if(p.y < 0 || p.y > H) p.vy *= -1;
+
+    const dx = p.x - mouseX, dy = p.y - mouseY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist < 160){
+      p.x += dx/dist*0.4;
+      p.y += dy/dist*0.4;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  for(let i=0;i<COUNT;i++){
+    for(let j=i+1;j<COUNT;j++){
+      const a = particles[i], b = particles[j];
+      const dx = a.x-b.x, dy = a.y-b.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if(dist < LINK_DIST){
+        ctx.strokeStyle = `rgba(155,107,255,${(1-dist/LINK_DIST)*0.25})`;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate(){
+  drawParticles();
+  if(!reduceMotion) requestAnimationFrame(animate);
+}
+animate();
+if(reduceMotion) drawParticles();
+
+/* ============ mobile nav fallback (links hidden via CSS, tapping brand scrolls top) ============ */
+document.querySelector('.brand').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
